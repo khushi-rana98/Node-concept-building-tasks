@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ 
+  <title>Document</title>
+</head>
+<body>
+  <h2>Support Page</h2>
+  <div id="message"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket=io();
+    socket.on("serverMessage",(msg)=>{
+      const chat=document.getElementById("message");
+      const message=document.createElement("div");
+      message.textContent=msg;
+      chat.appendChild(message);
+    });
+  </script>
+</body>
+</html>

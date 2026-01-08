@@ -1,0 +1,3 @@
+Hello, this is a demo file.
+We are testing Node.Js streams and Zlib.
+Compression and Decompression example.

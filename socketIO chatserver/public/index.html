@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head></head>
+  <title>Document</title>
+</head>
+<body>
+  <h2>SocketIo Chat</h2>
+  <input type="text" id="msgInput" placeholder="Enter message">
+  <button onclick="sendMessage()">Send</button>
+  <div id="messages"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket=io();
+    function sendMessage(){
+      const input=document.getElementById("msgInput").value;
+      if(input.trim()!==""){
+        socket.emit("Send",input);
+      }
+      document.getElementById("msgInput").value="";
+    }
+    
+
+    socket.on("getMessage",(msg)=>{
+      const msgDiv=document.getElementById("messages");
+      const msgElement=document.createElement("div");
+      msgElement.textContent=msg;
+     msgDiv.appendChild(msgElement);
+       
+    })
+  </script>
+</body>
+</html>

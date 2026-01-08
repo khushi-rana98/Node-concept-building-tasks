@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Document</title>
+</head>
+<body>
+  <h2>Wow CLient</h2>
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket=io();
+    let intervalId;
+
+    function startSending(){
+      console.log("Started sending WoW message");
+
+      intervalId = setInterval(()=>{
+        socket.emit("wowMessage","WoW Message");
+      },2000); //sending every 2 seconds
+
+      setTimeout(()=>{
+        clearInterval(intervalId);
+        console.log("Stopped sending wow message");
+
+        setTimeout(()=>{
+          startSending();
+        },300000);
+      },12000);
+
+     
+
+    }
+
+    startSending();
+  </script>
+</body>
+</html>

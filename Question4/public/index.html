@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Document</title>
+</head>
+<body>
+  <h2>Factorial Calculations</h2>
+  <input type="number" id="num" placeholder="Enter a number" required>
+  <button onclick="calculateFactorial()">Calculate</button>
+  <div id="result"></div>
+  <script>
+    function calculateFactorial(){
+      const number=document.getElementById("num").value;
+
+      fetch(`/?number=${number}`)
+      .then((res)=>res.text())
+      .then(data=>{
+        document.getElementById("result").innerHTML=data;
+      })
+      .catch(err=>console.log("Error: ",err.message));
+    }
+  </script>
+</body>
+</html>
